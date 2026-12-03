@@ -11,3 +11,4 @@ include:
   - path: services/speedtest.yaml
   - path: services/downloadarr.yaml
   - path: services/jelly.yaml
+  - path: services/mealie.yaml

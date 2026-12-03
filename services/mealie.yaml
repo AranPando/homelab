@@ -1,0 +1,16 @@
+---
+services:
+  mealie:
+    container_name: mealie
+    image: ghcr.io/mealie-recipes/mealie:v3.32.0
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 1000M
+    volumes:
+      - ${HOMELAB_ROOT_PATH}/mealie-data:/app/data/
+    environment:
+      TZ: ${SERVER_TZ}
+    env_file:
+      - path: ${SECRETS_PATH}/puid_guid.env

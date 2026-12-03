@@ -28,6 +28,9 @@
     @jellyfin           host jellyfin.{$DOMAIN_LOCAL} jellyfin.{$DOMAIN_VPN}
     @seerr              host seerr.{$DOMAIN_LOCAL} seerr.{$DOMAIN_VPN}
 
+    # Mealie
+    @Mealie             host mealie.{$DOMAIN_LOCAL} mealie.{$DOMAIN_VPN}
+
 
     reverse_proxy @speedtest          speedtest:80
     reverse_proxy @speedtest-tracker  speedtest-tracker:80
@@ -38,5 +41,6 @@
     reverse_proxy @bazarr             gluetun:6767
     reverse_proxy @jellyfin           jellyfin:8096
     reverse_proxy @seerr              seerr:5055
+    reverse_proxy @Mealie             mealie:9000
 
 }

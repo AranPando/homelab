@@ -7,3 +7,4 @@ config/
 
 # Exclude data directory
 .data
+mealie-data
