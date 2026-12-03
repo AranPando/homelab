@@ -11,13 +11,17 @@ services:
     volumes:
       - ${SECRETS_PATH}/gluetun-config.toml:/gluetun/auth/config.toml  # Mount auth config
     environment:
-      - VPN_SERVICE_PROVIDER=protonvpn
-      - VPN_TYPE=wireguard
-      - TZ=${SERVER_TZ}
-      - UPDATER_PERIOD=24h
-      - PORT_FORWARD_ONLY=on
-      - VPN_PORT_FORWARDING=on
-      - GLUETUN_HTTP_CONTROL_SERVER_ENABLE=on  # Give qSticky API access to gluetun
+      VPN_SERVICE_PROVIDER: protonvpn
+      VPN_TYPE: wireguard
+      TZ: ${SERVER_TZ}
+      UPDATER_PERIOD: 24h
+      PORT_FORWARD_ONLY: on
+      VPN_PORT_FORWARDING: on
+      GLUETUN_HTTP_CONTROL_SERVER_ENABLE: on  # Give qSticky API access to gluetun
+      DNS_UPSTREAM_RESOLVER_TYPE: doh
+      WIREGUARD_MTU: 1300
+      HEALTH_TARGET_ADDRESSES: google.com:443,cloudflare.com:443,github.com:443
+      # NS_UPSTREAM_IPV6: on
     env_file:
       - path: ${SECRETS_PATH}/gluetun.env
   
